@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وكالة النور لكراء السيارات</title>
+  <!-- خط عربي حديث من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #0f172a;      /* كحلي داكن احترافي */
+      --accent: #f97316;       /* برتقالي جريء للتميز */
+      --accent-hover: #ea580c;
+      --whatsapp: #25d366;     /* أخضر واتساب */
+      --whatsapp-hover: #1ebc57;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* القسم الرئيسي (Hero) */
+    .hero {
+      background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.85)),
+                  url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 95px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* العناوين العامة */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* شبكة السيارات */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .car-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .car-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+    }
+
+    .car-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .car-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .car-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .car-price {
+      background: #fff7ed;
+      color: var(--accent-hover);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .car-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .spec-badge {
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-whatsapp {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    /* قسم المميزات والشروط */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-box {
+      background: var(--card-bg);
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .feature-box h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .feature-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* التذييل */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 36px 0 22px;
+      text-align: center;
+    }
+
+    .footer-info {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    /* زر واتساب عائم أسفل الشاشة */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+      z-index: 999;
+      transition: 0.2s;
+    }
+
+    .floating-wa:hover {
+      background: var(--whatsapp-hover);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+      .nav-links { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">النور <span>أوتو</span></div>
+      <nav class="nav-links">
+        <a href="#cars">السيارات</a>
+        <a href="#conditions">الشروط</a>
+        <a href="#contact">اتصل بنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero">
+    <div class="container">
+      <h1>اكري سيارتك بأفضل سعر وبكل سهولة</h1>
+      <p>أسطول سيارات حديثة، نظيفة، واقتصادية مع إمكانية التوصيل داخل المدينة وحجز فوري عبر واتساب بدون تعقيد.</p>
+      <a href="#cars" class="btn-primary">تصفح السيارات المتوفرة</a>
+    </div>
+  </section>
+
+  <!-- قائمة السيارات -->
+  <section class="section" id="cars">
+    <div class="container">
+      <div class="section-title">
+        <h2>أسطول السيارات المتوفرة</h2>
+        <p>اختر السيارة المناسبة لك واضغط على زر واتساب لتأكيد التوفر والحجز</p>
+      </div>
+
+      <div class="cars-grid">
+        <!-- سيارة 1 -->
+        <article class="car-card">
+          <img class="car-img" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Dacia Sandero" />
+          <div class="car-body">
+            <div class="car-header">
+              <div class="car-title">Dacia Sandero</div>
+              <div class="car-price">250 درهم / يوم</div>
+            </div>
+            <div class="car-specs">
+              <span class="spec-badge">⛽ ديزل</span>
+              <span class="spec-badge">⚙️ يدوي (Manuel)</span>
+              <span class="spec-badge">❄️ مكيف</span>
+              <span class="spec-badge">👥 5 مقاعد</span>
+            </div>
+            <!-- غيّر الرقم 212600000000 برقم صديقك -->
+            <a class="btn-whatsapp" target="_blank"
+               href="https://wa.me/212600000000?text=السلام%20عليكم،%20أريد%20حجز%20سيارة%20Dacia%20Sandero%20(250%20درهم/يوم).%20هل%20هي%20متوفرة؟">
+              احجز عبر واتساب
+            </a>
+          </div>
+        </article>
+
+        <!-- سيارة 2 -->
+        <article class="car-card">
+          <img class="car-img" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Renault Clio 5" />
+          <div class="car-body">
+            <div class="car-header">
+              <div class="car-title">Renault Clio 5</div>
+              <div class="car-price">300 درهم / يوم</div>
+            </div>
+            <div class="car-specs">
+              <span class="spec-badge">⛽ ديزل</span>
+              <span class="spec-badge">⚙️ يدوي (Manuel)</span>
+              <span class="spec-badge">❄️ مكيف</span>
+              <span class="spec-badge">👥 5 مقاعد</span>
+            </div>
+            <a class="btn-whatsapp" target="_blank"
+               href="https://wa.me/212600000000?text=السلام%20عليكم،%20أريد%20حجز%20سيارة%20Renault%20Clio%205%20(300%20درهم/يوم).%20هل%20هي%20متوفرة؟">
+              احجز عبر واتساب
+            </a>
+          </div>
+        </article>
+
+        <!-- سيارة 3 -->
+        <article class="car-card">
+          <img class="car-img" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" alt="Hyundai Tucson" />
+          <div class="car-body">
+            <div class="car-header">
+              <div class="car-title">Hyundai Tucson</div>
+              <div class="car-price">550 درهم / يوم</div>
+            </div>
+            <div class="car-specs">
+              <span class="spec-badge">⛽ ديزل</span>
+              <span class="spec-badge">⚙️ أوتوماتيك</span>
+              <span class="spec-badge">❄️ مكيف</span>
+              <span class="spec-badge">👥 5 مقاعد</span>
+            </div>
+            <a class="btn-whatsapp" target="_blank"
+               href="https://wa.me/212600000000?text=السلام%20عليكم،%20أريد%20حجز%20سيارة%20Hyundai%20Tucson%20(550%20درهم/يوم).%20هل%20هي%20متوفرة؟">
+              احجز عبر واتساب
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- الشروط والمميزات -->
+  <section class="section" id="conditions" style="background: #eef2f6;">
+    <div class="container">
+      <div class="section-title">
+        <h2>شروط الكراء البسيطة</h2>
+        <p>كل ما تحتاجه لاستلام سيارتك في دقائق</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3>الوثائق المطلوبة</h3>
+          <p>بطاقة التعريف الوطنية أو جواز السفر، مع رخصة سياقة سارية المفعول.</p>
+        </div>
+        <div class="feature-box">
+          <h3>السن القانوني</h3>
+          <p>الحد الأدنى للعمر 21 سنة مع أقدمية سنتين في رخصة السياقة.</p>
+        </div>
+        <div class="feature-box">
+          <h3>الدفع والتسليم</h3>
+          <p>تأكيد الحجز عبر واتساب مجاني، والدفع عند استلام السيارة نقداً أو بالتحويل.</p>
+        </div>
+        <div class="feature-box">
+          <h3>خدمة 7/7</h3>
+          <p>دعم ومساعدة على الطريق طوال أيام الأسبوع لضمان راحة سفرك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-info">
+        <span>📍 خريبكة، شارع محمد السادس</span>
+        <span>📞 06 00 00 00 00</span>
+        <span>⏰ يومياً من 08:00 صباحاً إلى 21:00 مساءً</span>
+      </div>
+      <div class="copyright">
+        © 2026 وكالة النور لكراء السيارات — جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- زر واتساب العائم -->
+  <a class="floating-wa" target="_blank"
+     href="https://wa.me/212600000000?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20كراء%20سيارة.">
+    💬 تواصل معنا
+  </a>
+
+</body>
+</html>
